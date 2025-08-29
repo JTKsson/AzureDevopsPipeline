@@ -29,12 +29,12 @@ namespace DataLogicLibrary.Services
         private readonly IDirectionStrategy _turnRightStrategy;
         private readonly IDirectionStrategy _driveForwardStrategy;
         private readonly IDirectionStrategy _reverseStrategy;
-        
+
 
 
         public StatusDTO PerformAction(int userInput, StatusDTO currentStatus)
         {
-            if (userInput == 1 || userInput == 2 || userInput == 3 || userInput == 4 && currentStatus.GasValue < 1)
+            if ((userInput == 1 || userInput == 2 || userInput == 3 || userInput == 4) && currentStatus.GasValue == 0)
                 return currentStatus;
 
             switch (userInput)
@@ -76,7 +76,8 @@ namespace DataLogicLibrary.Services
             int energyDecrease = random.Next(1, 6);
             int gasDecrease = random.Next(1, 6);
 
-            currentStatus.EnergyValue -= energyDecrease;
+            if ((userInput == 1 || userInput == 2 || userInput == 3 || userInput == 4) && currentStatus.GasValue > 0)
+                currentStatus.EnergyValue -= energyDecrease;
 
             var driverIsRestingValue = 5;
 
@@ -93,7 +94,7 @@ namespace DataLogicLibrary.Services
 
         }
 
- 
+
 
 
     }
