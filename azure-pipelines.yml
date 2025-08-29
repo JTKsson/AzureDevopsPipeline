@@ -24,4 +24,7 @@ steps:
 - task: DotNetCoreCLI@2
   displayName: Build my project
   inputs:
+    projects: '**/*.csproj'
+    arguments: '--configuration $(buildConfiguration)'
     command: 'build'
+
