@@ -34,6 +34,9 @@ namespace DataLogicLibrary.Services
 
         public StatusDTO PerformAction(int userInput, StatusDTO currentStatus)
         {
+            if (userInput == 1 || userInput == 2 || userInput == 3 || userInput == 4 && currentStatus.GasValue < 1)
+                return currentStatus;
+
             switch (userInput)
             {
                 case 1:
