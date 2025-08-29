@@ -7,10 +7,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Moq" Version="4.20.72" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\APIServiceLibrary\APIServiceLibrary.csproj" />
     <ProjectReference Include="..\DataLogicLibrary\DataLogicLibrary.csproj" />
   </ItemGroup>
