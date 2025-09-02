@@ -23,7 +23,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="APIServiceLibrary\" />
     <Folder Include="CarSimulator.Server\" />
   </ItemGroup>
 
