@@ -1,0 +1,79 @@
+trigger:
+- main
+
+pool:
+  vmImage: 'windows-latest'
+
+variables:
+  solution: '**/*.sln'
+  buildPlatform: 'Any CPU'
+  buildConfiguration: 'Release'
+
+stages:
+- stage: Build
+  displayName: 'Build Stage'
+  jobs: 
+  - job: BuildJob
+    displayName: 'Build the project'
+    steps:
+    - task: NuGetToolInstaller@1
+
+    - task: NuGetCommand@2
+      inputs:
+        restoreSolution: '$(solution)'
+
+    - task: DotNetCoreCLI@2
+      displayName: 'Build my project'
+      inputs:
+        command: 'build'
+        projects: '**/*.csproj'
+        arguments: '--configuration $(buildConfiguration)'
+
+- stage: Test
+  displayName: 'Test Stage'
+  dependsOn: Build
+  jobs:
+  - job: TestJob
+    displayName: 'Run Unit Tests'
+    steps:
+    - task: DotNetCoreCLI@2
+      displayName: 'Run All Unit Tests'
+      inputs:
+        command: 'test'
+        projects: '**/*Tests.csproj'
+
+- stage: Publish
+  displayName: 'Publish Stage'
+  dependsOn: Test
+  jobs:
+  - job: PublishJob
+    displayName: 'Publish Artifacts'
+    steps:
+    - task: DotNetCoreCLI@2
+      inputs:
+        command: 'publish'
+        publishWebProjects: true
+        arguments: '--configuration $(buildConfiguration) --output $(Build.ArtifactStagingDirectory)'
+
+    - task: PublishBuildArtifacts@1
+      inputs:
+        PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+        ArtifactName: 'drop'
+        publishLocation: 'Container'
+
+- stage: Deploy
+  displayName: 'Deploy Stage'
+  dependsOn: Publish
+  jobs:
+  - job: DeployJob
+    displayName: 'Deploy to Azure'
+    steps:
+    - task: AzureRmWebAppDeployment@5
+      inputs:
+        ConnectionType: 'AzureRM'
+        azureSubscription: 'azurejensen068(0d37b201-7db2-4a09-bce3-2a69c51f56eb)'
+        appType: 'webApp'
+        WebAppName: 'carsim-timothy'
+        packageForLinux: '$(Build.ArtifactStagingDirectory)/**/*.zip'
+        enableCustomDeployment: true
+        DeploymentType: 'zipDeploy'
