@@ -51,6 +51,7 @@ namespace CarSimulator.Server.Controllers
                 {
                     viewModel.CurrentStatus = _simulationLogicService.DecreaseStatusValues(viewModel.SelectedAction, viewModel.CurrentStatus);
                     viewModel.CurrentStatus = _simulationLogicService.PerformAction(viewModel.SelectedAction, viewModel.CurrentStatus);
+                    viewModel.CurrentStatus = _simulationLogicService.UpdateHungerStatus(viewModel.CurrentStatus);
                 }
 
                 else
@@ -62,6 +63,7 @@ namespace CarSimulator.Server.Controllers
                 viewModel.CurrentActionMessage = _statusMessageService.GetCurrentActionMessage(viewModel.SelectedAction, viewModel.CurrentStatus.GasValue, viewModel.Driver.First)!;
                 viewModel.DriverStatusMessage = _statusMessageService.GetDriverStatusMessage(viewModel.CurrentStatus.EnergyValue, viewModel.Driver.First)!;
                 viewModel.CarStatusMessage = _statusMessageService.GetCarStatusMessage(viewModel.CurrentStatus.GasValue)!;
+                viewModel.HungerStatusMessage = _statusMessageService.GetHungerStatusMessage(viewModel.CurrentStatus, viewModel.Driver.First);
             }
 
             ModelState.Clear();

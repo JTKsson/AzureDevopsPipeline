@@ -11,5 +11,6 @@ namespace DataLogicLibrary.Services.Interfaces
         void DisplaySelectedAction(int userInput, int gasValue);
         void DisplayDriverStatusMessage(int value, string driverName);
         void DisplayCarStatusMessage(int value);
+        void DisplayHungerStatusMessage(int value, string driverName);
     }
 }

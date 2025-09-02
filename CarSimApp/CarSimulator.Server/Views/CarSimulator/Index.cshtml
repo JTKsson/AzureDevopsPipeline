@@ -31,6 +31,30 @@
 
     }
 
+    else if (Model.CurrentStatus.HungerStatus == DataLogicLibrary.Infrastructure.Enums.HungerStatus.Dead)
+    {
+        <div class="status-card">
+            <h2>Status</h2>
+            <ul>
+                <li>Driver: @Model.Driver.First @Model.Driver.Last</li>
+                <li>Direction: @Model.CurrentStatus.CardinalDirection</li>
+                <li>Gas: @Model.CurrentStatus.GasValue</li>
+                <li>Energy: @Model.CurrentStatus.EnergyValue</li>
+                <li>Hunger: @Model.CurrentStatus.HungerValue</li>
+            </ul>
+
+            <p class="status-message-warning">
+                @Model.HungerStatusMessage
+            </p>
+
+            <p class="status-message">Please try again</p>
+             <form asp-action="Index" method="post">
+            <input type="hidden" asp-for="IsRunning" value="false"/>
+            <button type="submit" class="btn">Back to start</button>
+        </form>
+        </div>
+    }
+
     else
     {
         <div class="status-card">
@@ -69,21 +93,20 @@
             }
             @if (Model.HungerStatusMessage != null || !string.IsNullOrEmpty(Model.HungerStatusMessage))
             {
+                @if (Model.CurrentStatus.HungerValue <= 5)
+                {
+                    <p class="status-message">
+                    @Model.HungerStatusMessage
+                </p>
+                }
+                else {
                 <p class="status-message-warning">
                     @Model.HungerStatusMessage
-
-                    @if (Model.CurrentStatus.HungerValue <= 11)
-                    {
-                        <img src="../warning.png" alt="Warning" style="width:1em;vertical-align:middle;" />
-                    }
                 </p>
+                }
             }
             <p class="status-message">@Model.CurrentActionMessage</p>
         </div>
-
-
-
-
 
         <div class="selection">
 

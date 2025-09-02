@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DataLogicLibrary.DTO;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -11,7 +12,6 @@ namespace DataLogicLibrary.Services.Interfaces
         string? GetCurrentActionMessage(int userInput, int gasValue, string driverName);
         string? GetDriverStatusMessage(int value, string driverName);
         string? GetCarStatusMessage(int value);
-
-
+        public string? GetHungerStatusMessage(StatusDTO currentStatus, string driverName);
     }
 }

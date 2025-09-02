@@ -88,7 +88,7 @@ namespace DataLogicLibrary.Services
             if (userInput != driverIsRestingValue || userInput != driverIsEatingValue)
                 currentStatus.GasValue -= gasDecrease;
 
-            if (userInput != driverIsEatingValue)
+            if (userInput != driverIsEatingValue && currentStatus.GasValue > 0)
                 currentStatus.HungerValue += 2;
 
             if (currentStatus.EnergyValue < 0)
@@ -102,6 +102,23 @@ namespace DataLogicLibrary.Services
 
             return currentStatus;
 
+        }
+
+        public StatusDTO UpdateHungerStatus(StatusDTO currentStatus)
+        {
+            if (currentStatus.HungerValue <= 5)
+                currentStatus.HungerStatus = HungerStatus.Full;
+
+            if (currentStatus.HungerValue >= 6 && currentStatus.HungerValue <= 10)
+                currentStatus.HungerStatus = HungerStatus.Hungry;
+
+            if (currentStatus.HungerValue >= 11 && currentStatus.HungerValue < 16)
+                currentStatus.HungerStatus = HungerStatus.Starving;
+
+            if (currentStatus.HungerValue >= 16)
+                currentStatus.HungerStatus = HungerStatus.Dead;
+
+            return currentStatus;
         }
 
 

@@ -1,4 +1,5 @@
-﻿using DataLogicLibrary.Services.Interfaces;
+﻿using DataLogicLibrary.DTO;
+using DataLogicLibrary.Services.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -56,9 +57,21 @@ namespace DataLogicLibrary.Services
             return null;
         }
 
-        //public string? GetHungerStatusMessage(int hungerValue)
-        //{
+        public string? GetHungerStatusMessage(StatusDTO currentStatus, string driverName)
+        {
+            if (currentStatus.HungerStatus == Infrastructure.Enums.HungerStatus.Full)
+                return $"{driverName} is currently full";
 
-        //}
+            if (currentStatus.HungerStatus == Infrastructure.Enums.HungerStatus.Hungry)
+                return $"{driverName} is hungry";
+
+            if (currentStatus.HungerStatus == Infrastructure.Enums.HungerStatus.Starving)
+                return $"{driverName} is starving";
+
+            if (currentStatus.HungerStatus == Infrastructure.Enums.HungerStatus.Dead)
+                return $"{driverName} has starved to death";
+
+            return null;
+        }
     }
 }

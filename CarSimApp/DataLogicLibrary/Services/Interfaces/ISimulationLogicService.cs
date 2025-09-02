@@ -13,5 +13,7 @@ namespace DataLogicLibrary.Services.Interfaces
 
         StatusDTO DecreaseStatusValues(int userInput, StatusDTO currentStatus);
 
+        StatusDTO UpdateHungerStatus(StatusDTO currentStatus);
+
     }
 }

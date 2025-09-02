@@ -16,6 +16,7 @@ namespace DataLogicLibrary.Factories
             {
                 CardinalDirection = CardinalDirection.North,
                 MovementAction = MovementAction.Forward,
+                HungerStatus = HungerStatus.Full,
                 GasValue = 20,
                 EnergyValue = 20,
                 HungerValue = 0,
