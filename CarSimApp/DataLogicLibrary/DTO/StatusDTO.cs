@@ -13,6 +13,7 @@ namespace DataLogicLibrary.DTO
         public MovementAction MovementAction { get; set; }
         public int GasValue { get; set; }
         public int EnergyValue { get; set; }
+        public int HungerValue { get; set; }
 
     }
 }

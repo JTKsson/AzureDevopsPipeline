@@ -40,6 +40,7 @@
                 <li>Direction: @Model.CurrentStatus.CardinalDirection</li>
                 <li>Gas: @Model.CurrentStatus.GasValue</li>
                 <li>Energy: @Model.CurrentStatus.EnergyValue</li>
+                <li>Hunger: @Model.CurrentStatus.HungerValue</li>
             </ul>
 
             @if (Model.DriverStatusMessage != null || !string.IsNullOrEmpty(Model.DriverStatusMessage))
@@ -66,6 +67,17 @@
                 </p>
 
             }
+            @if (Model.HungerStatusMessage != null || !string.IsNullOrEmpty(Model.HungerStatusMessage))
+            {
+                <p class="status-message-warning">
+                    @Model.HungerStatusMessage
+
+                    @if (Model.CurrentStatus.HungerValue <= 11)
+                    {
+                        <img src="../warning.png" alt="Warning" style="width:1em;vertical-align:middle;" />
+                    }
+                </p>
+            }
             <p class="status-message">@Model.CurrentActionMessage</p>
         </div>
 
@@ -85,6 +97,7 @@
                     <option value="4">Reverse</option>
                     <option value="5">Take a rest</option>
                     <option value="6">Refuel the car</option>
+                    <option value="8">Eat food</option>
                     <option value="7">Exit</option>
                 </select>
                 <br />
@@ -98,6 +111,7 @@
                 <input type="hidden" asp-for="CurrentStatus.GasValue" />
                 <input type="hidden" asp-for="Driver.First" />
                 <input type="hidden" asp-for="Driver.Last" />
+                <input type="hidden" asp-for="CurrentStatus.HungerValue" />
 
 
                 <button type="submit" class="btn btn-success">Submit</button>

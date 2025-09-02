@@ -23,6 +23,7 @@ namespace DataLogicLibrary.Services
                 5 => $"{driverName} takes a rest",
                 6 => "Car refuels",
                 7 => "Aborted simulation",
+                8 => "Hunger sated",
                 _ => "Car is stationary."
             };
         }
@@ -54,5 +55,10 @@ namespace DataLogicLibrary.Services
 
             return null;
         }
+
+        //public string? GetHungerStatusMessage(int hungerValue)
+        //{
+
+        //}
     }
 }

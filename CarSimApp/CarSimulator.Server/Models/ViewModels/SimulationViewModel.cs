@@ -21,6 +21,7 @@ namespace CarSimulator.Server.Models.ViewModels
         public string DriverStatusMessage { get; set; }
 
         public string CurrentActionMessage { get; set; }
+        public string HungerStatusMessage { get; set; }
 
 
 

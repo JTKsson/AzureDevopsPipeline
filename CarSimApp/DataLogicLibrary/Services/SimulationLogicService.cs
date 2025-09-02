@@ -61,6 +61,9 @@ namespace DataLogicLibrary.Services
                 case 6:
                     currentStatus.GasValue = 20;
                     return currentStatus;
+                case 8:
+                    currentStatus.HungerValue = 0;
+                    return currentStatus;
 
             }
 
@@ -80,15 +83,22 @@ namespace DataLogicLibrary.Services
                 currentStatus.EnergyValue -= energyDecrease;
 
             var driverIsRestingValue = 5;
+            var driverIsEatingValue = 8;
 
-            if (userInput != driverIsRestingValue)
+            if (userInput != driverIsRestingValue || userInput != driverIsEatingValue)
                 currentStatus.GasValue -= gasDecrease;
+
+            if (userInput != driverIsEatingValue)
+                currentStatus.HungerValue += 2;
 
             if (currentStatus.EnergyValue < 0)
                 currentStatus.EnergyValue = 0;
 
             if (currentStatus.GasValue < 0)
                 currentStatus.GasValue = 0;
+
+            if (currentStatus.HungerValue < 0)
+                currentStatus.HungerValue = 0;
 
             return currentStatus;
 
