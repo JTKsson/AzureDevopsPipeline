@@ -52,6 +52,6 @@ steps:
     azureSubscription: 'azurejensen068(0d37b201-7db2-4a09-bce3-2a69c51f56eb)'
     appType: 'webApp'
     WebAppName: 'carsim-timothy'
-    packageForLinux: '$(Build.ArtifactStagingDirectory)/app.zip'
+    packageForLinux: '$(Build.ArtifactStagingDirectory)/**/*.zip'
     enableCustomDeployment: true
     DeploymentType: 'zipDeploy'
