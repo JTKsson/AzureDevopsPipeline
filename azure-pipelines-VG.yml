@@ -55,6 +55,14 @@ stages:
         publishWebProjects: true
         arguments: '--configuration $(buildConfiguration) --output $(Build.ArtifactStagingDirectory)'
 
+    - task: ArchiveFiles@2
+      inputs:
+        rootFolderOrFile: '$(Build.ArtifactStagingDirectory)'
+        includeRootFolder: false
+        archiveType: 'zip'
+        archiveFile: '$(Build.ArtifactStagingDirectory)/app.zip'
+        replaceExistingArchive: true
+
     - task: PublishBuildArtifacts@1
       inputs:
         PathtoPublish: '$(Build.ArtifactStagingDirectory)'
@@ -74,6 +82,6 @@ stages:
         azureSubscription: 'azurejensen068(0d37b201-7db2-4a09-bce3-2a69c51f56eb)'
         appType: 'webApp'
         WebAppName: 'carsim-timothy'
-        packageForLinux: '$(Build.ArtifactStagingDirectory)/**/*.zip'
+        packageForLinux: '$(Build.ArtifactStagingDirectory)/app.zip'
         enableCustomDeployment: true
         DeploymentType: 'zipDeploy'
