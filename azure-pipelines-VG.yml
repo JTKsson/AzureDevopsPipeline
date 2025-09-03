@@ -76,6 +76,13 @@ stages:
   - job: DeployJob
     displayName: 'Deploy to Azure'
     steps:
+
+    - task: DownloadBuildArtifacts@0
+      inputs:
+        buildType: 'current'
+        downloadType: 'single'
+        artifactName: 'drop'
+        downloadPath: '$(Build.ArtifactStagingDirectory)'
     - task: AzureRmWebAppDeployment@5
       inputs:
         ConnectionType: 'AzureRM'
